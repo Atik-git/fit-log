@@ -10,14 +10,7 @@ import { RxCross1 } from 'react-icons/rx';
 const NavBar = () => {
 
     const pathName = usePathname();
-    console.log(pathName)
-
-
     const [isHamburgerActive, setIsHamburgerActive] = useState<boolean>(false);
-    console.log(isHamburgerActive);
-
-    
-
     return (
         <nav className='bg-[#0A0A0A]  text-white relative'>
 
