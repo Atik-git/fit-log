@@ -15,7 +15,7 @@ const inter = Inter({
 
 const Banner = () => {
     return (
-        <div className='min-h-[calc(100svh-72px)] text-white container mx-auto px-3 md:px-6 md:flex'>
+        <div className='md:bg-[#222630] min-h-[calc(100svh-72px)] text-white container mx-auto px-3 md:px-12 md:flex rounded-[30px] '>
             {/* hero details */}
             <div className={` ${inter.className}space-y-3 md:space-y-5 py-6 md:py-0 flex-1 flex flex-col justify-center`}>
                 {/* hero-section-label */}
@@ -24,7 +24,7 @@ const Banner = () => {
                 </p>
 
                 {/* hero-section-title */}
-                <h1 className={`${oswald.className} mt-3 md:mt-0 mb-5 md:mb-7 text-5xl md:text-[57px] md:tracking-[-1.5px] font-black leading-[0.95] scale-y-110 md:scale-y-125`}>
+                <h1 className={`${oswald.className} mt-5 md:mt-6 mb-5 md:mb-7 text-5xl md:text-[57px] md:tracking-[-1.5px] font-black leading-[0.95] scale-y-110 md:scale-y-125`}>
                     TRAIN WITH INTENT.LOG <br /> EVERY SET
                 </h1>
 

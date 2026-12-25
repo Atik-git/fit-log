@@ -39,9 +39,9 @@ const NavBar = () => {
                     {/* navigation links */}
                     <div className=' hidden md:block'>
                         <Link
-                            href={`/workouts`}
+                            href={`/`}
                             onClick={() => setIsHamburgerActive(false)}
-                            className={`${pathName === "/workouts" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors"}`}>
+                            className={`${pathName === "/" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors"}`}>
                             Workouts
                         </Link>
                         <Link
@@ -89,13 +89,13 @@ const NavBar = () => {
 
 
                 {/* navigation links dropdown menu for mobile phone */}
-                <div className={`grid grid-cols-1 absolute bg-black top-full w-full  left-0 right-0 md:hidden transition duration-300 ease-in overflow-hidden
+                <div className={`grid grid-cols-1 absolute bg-black top-full w-full  left-0 right-0 md:hidden transition duration-300 ease-in overflow-hidden z-50
                 ${isHamburgerActive
                         ? 'max-h-40 opacity-100 '
                         : 'max-h-0 opacity-0'}`}>
                     <Link
                         href={`/workouts`}
-                        className={`ml-2 py-1 ${pathName === "/workouts" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors"}`}>
+                        className={`ml-2 py-1 ${pathName === "/" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors"}`}>
                         Workouts
                     </Link>
                     <Link
