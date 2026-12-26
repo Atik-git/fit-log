@@ -5,10 +5,11 @@ import NavBar from "@/components/shared/NavBar";
 import Footer from "@/components/shared/Footer";
 import { Inter } from "next/font/google";
 import { Suspense } from "react";
+import ExerciseProvider from "@/context/ExerciseProvider";
 
 const inter = Inter({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistSans = Geist({
@@ -33,14 +34,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className={`${inter.className} min-h-full flex flex-col bg-[#0A0A0A] text-white`}>
-        <Suspense fallback={<p>Loading...</p>} >
-          <NavBar></NavBar>
-        </Suspense>
-        <main>
-          {children}
-        </main>
-        <Footer></Footer>
-        </body>
+        <ExerciseProvider>
+          <Suspense fallback={<p>Loading...</p>} >
+            <NavBar></NavBar>
+          </Suspense>
+          <main>
+            {children}
+          </main>
+          <Footer></Footer>
+        </ExerciseProvider>
+      </body>
     </html>
   );
 }

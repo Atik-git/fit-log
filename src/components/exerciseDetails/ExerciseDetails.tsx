@@ -6,12 +6,15 @@ import AddToTodaysListBtn from './AddToTodaysListBtn';
 import SaveForLaterBtn from './SaveForLaterBtn';
 
 
+
+
 const ExerciseDetails = async ({
     params
 }: {
     params: Promise<{ id: string }>
 }) => {
 
+     
 
     const { id } = await params;
 
@@ -133,9 +136,9 @@ const ExerciseDetails = async ({
                      {/* Action Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 mt-6 space-y-3">
 
-                        <AddToTodaysListBtn></AddToTodaysListBtn>
+                        <AddToTodaysListBtn exercise={exercise} ></AddToTodaysListBtn>
 
-                       <SaveForLaterBtn></SaveForLaterBtn>
+                       <SaveForLaterBtn exercise={exercise}></SaveForLaterBtn>
 
                     </div>
                 </div>

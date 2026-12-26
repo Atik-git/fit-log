@@ -2,12 +2,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from "@/assets/logo.png"
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { RxCross1 } from 'react-icons/rx';
+import { ExerciseContext } from '@/context/ExerciseProvider';
 
 const NavBar = () => {
+    const context = useContext(ExerciseContext);
+        
+            if(!context){
+                throw new Error('Component must wrapped with the context provider');
+            }
+        
+        const{
+            planedExercises, 
+            savedExercises,    
+        } = context;
 
     const pathName = usePathname();
     const [isHamburgerActive, setIsHamburgerActive] = useState<boolean>(false);
@@ -59,13 +70,13 @@ const NavBar = () => {
                         {/* plan badge */}
                         <Link href="/my-plan">
                             <span className='hover:text-white'>
-                                Plan <span className='border px-1.5 rounded-full  text-black bg-[#ccff00] font-bold text-center'>0</span>
+                            Plan <span className='border px-1.5 rounded-full  text-black bg-[#ccff00] font-bold text-center'>{planedExercises.length}</span>
                             </span>
                         </Link>
                         <Link href="/my-plan">
                             {/* saved badge */}
                             <span className='border px-2 py-1 rounded-full hover:text-white'>
-                                Saved 0
+                                Saved {savedExercises.length}
                             </span>
                         </Link>
 
@@ -94,12 +105,14 @@ const NavBar = () => {
                         ? 'max-h-40 opacity-100 '
                         : 'max-h-0 opacity-0'}`}>
                     <Link
-                        href={`/workouts`}
+                        href={`/`}
+                        onClick={() => setIsHamburgerActive(false)}
                         className={`ml-2 py-1 ${pathName === "/" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors"}`}>
                         Workouts
                     </Link>
                     <Link
                         href={`/my-plan`}
+                        onClick={() => setIsHamburgerActive(false)}
                         className={`ml-2 py-1 ${pathName === "/my-plan" ? "text-[#ccff00] text-sm font-bold" : "text-[#8E939D] text-sm font-medium hover:text-white transition-colors "}`}>
                         My Plan
                     </Link>

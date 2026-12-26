@@ -1,9 +1,14 @@
+'use client';
 import { Exercise, ExerciseContextType } from '@/types/Exercise.type';
 import  { createContext, useState } from 'react';
 
-const ExerciseContext = createContext(null)
+export const ExerciseContext = createContext<ExerciseContextType | null>(null)
 
-const ExerciseProvider = () => {
+const ExerciseProvider = ({
+    children
+}: {
+    children: React.ReactNode
+}) => {
 
     const [planedExercises, setPlanedExercises] = useState<Exercise[]>([]);
     const [savedExercises, setSavedExercises] = useState<Exercise[]>([]);
