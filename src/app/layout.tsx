@@ -6,6 +6,7 @@ import Footer from "@/components/shared/Footer";
 import { Inter } from "next/font/google";
 import { Suspense } from "react";
 import ExerciseProvider from "@/context/ExerciseProvider";
+import { ToastContainer } from "react-toastify";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer></Footer>
+          <ToastContainer />
         </ExerciseProvider>
       </body>
     </html>

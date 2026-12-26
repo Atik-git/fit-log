@@ -23,8 +23,6 @@ const MyPlanPage = () => {
     const{planedExercises, savedExercises } = context;
 
 
-    console.log("MyPlanPage:", planedExercises.length);
-
     const [activeTab, setActiveTab] = useState('today');
     const [sortBy, setSortBy] = useState('Duration');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -138,8 +136,17 @@ const MyPlanPage = () => {
 
             {/* Content Area with Dotted/Dashed Border Container */}
            <section className="">
-                    {activeTab === 'today' && <TodaysPlan exercises={planedExercises}></TodaysPlan> }
-                    {activeTab === 'saved' && <SavedPlan exercises={savedExercises} ></SavedPlan> }
+
+                    {activeTab === 'today' && (
+                        planedExercises.length !== 0
+                        ? <TodaysPlan exercises={planedExercises}></TodaysPlan>
+                        : <Fallback/>
+                    )   }
+                    {activeTab === 'saved' &&  (
+                        savedExercises.length !== 0
+                        ? <SavedPlan exercises={savedExercises} ></SavedPlan>
+                        : <Fallback/>
+                    ) }
            </section>
 
         </div>

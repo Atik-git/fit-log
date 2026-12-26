@@ -1,3 +1,4 @@
+import Link from "next/link";
 
 
 const Fallback = () => {
@@ -16,12 +17,13 @@ const Fallback = () => {
                     </div>
 
                     {/* Call to Action Button */}
-                    <button
+                    <Link
+                        href={`/`}
                         type="button"
                         className="inline-flex items-center gap-2 bg-[#D8FF00] hover:bg-[#c2e500] text-black font-extrabold text-xs md:text-sm px-6 py-2.5 rounded-full shadow-[0_4px_16px_rgba(216,255,0,0.25)] hover:shadow-[0_4px_20px_rgba(216,255,0,0.4)] transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
                     >
                         Go to workouts
-                    </button>
+                    </Link>
                 </div>
             </main>
         </div>

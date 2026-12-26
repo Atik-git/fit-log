@@ -24,5 +24,6 @@ export interface ExerciseContextType {
   planedExercises: Exercise[];
   setPlanedExercises: Dispatch<SetStateAction<Exercise[]>>;
   savedExercises: Exercise[];
-  setSavedExercises: Dispatch<SetStateAction<Exercise[]>>
+  setSavedExercises: Dispatch<SetStateAction<Exercise[]>>;
+
 }

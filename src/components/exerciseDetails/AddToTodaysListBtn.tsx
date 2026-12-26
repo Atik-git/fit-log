@@ -4,6 +4,7 @@ import { ExerciseContext } from '@/context/ExerciseProvider';
 import { Exercise } from '@/types/Exercise.type';
 import { CalendarPlus } from 'lucide-react';
 import { useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const AddToTodaysListBtn = ({exercise}:{exercise:Exercise}) => {
     const context = useContext(ExerciseContext);
@@ -13,6 +14,7 @@ const AddToTodaysListBtn = ({exercise}:{exercise:Exercise}) => {
         }
     
     const{
+        planedExercises,
         setPlanedExercises, 
     } = context;
 
@@ -20,7 +22,15 @@ const AddToTodaysListBtn = ({exercise}:{exercise:Exercise}) => {
 
     const handleAddToToadaysListBtnClicked = () => {
         setIsAdded(true);
-        setPlanedExercises(prev => [...prev, exercise])
+
+        if(planedExercises.find(planedExercise => planedExercise.id === exercise.id)){
+            toast.warn(`${exercise.name} is already exist in today's plan`)
+        }else{
+            setPlanedExercises(prev => [...prev, exercise])
+            toast.success(`${exercise.name} is added to today's plan`);
+        }
+
+        
     }
     return (
         <button

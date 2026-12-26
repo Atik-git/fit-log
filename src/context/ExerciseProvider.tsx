@@ -12,12 +12,14 @@ const ExerciseProvider = ({
 
     const [planedExercises, setPlanedExercises] = useState<Exercise[]>([]);
     const [savedExercises, setSavedExercises] = useState<Exercise[]>([]);
+    const [isAdded, setIsAdded] = useState(false);
+    const [isSaved, setIsSaved] = useState(false);
 
     const sharedData: ExerciseContextType = {
         planedExercises, 
         setPlanedExercises,
         savedExercises,
-        setSavedExercises
+        setSavedExercises,
     }
 
     return (
