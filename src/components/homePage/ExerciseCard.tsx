@@ -1,4 +1,4 @@
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { Clock, Flame, Star } from "lucide-react";
 import { ExerciseCardProp } from "@/types/Exercise.type";
 import Link from "next/link";
