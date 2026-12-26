@@ -4,7 +4,7 @@ import { Dumbbell } from 'lucide-react';
 export default function Footer() {
     return (
         <footer >
-            <div className="w-full bg-[#08090C] border-t border-[#1A1D26] px-6 py-6 md:px-6 mt-20 container mx-auto">
+            <div className="w-full bg-[#08090C] border-t border-[#1A1D26] px-3 py-6 md:px-6 mt-20 container mx-auto">
                 <div className=" mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
                     {/* Brand Logo */}
                     <div className="flex items-center gap-2">
