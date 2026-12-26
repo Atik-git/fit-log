@@ -1,11 +1,25 @@
-import React from 'react';
 
-const Footer = () => {
+import { Dumbbell } from 'lucide-react';
+
+export default function Footer() {
     return (
-        <div>
-            
-        </div>
-    );
-};
+        <footer >
+            <div className="w-full bg-[#08090C] border-t border-[#1A1D26] px-6 py-6 md:px-6 mt-20 container mx-auto">
+                <div className=" mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                    {/* Brand Logo */}
+                    <div className="flex items-center gap-2">
+                        <Dumbbell className="w-5 h-5 text-[#D8FF00] fill-[#D8FF00]" />
+                        <span className="text-base font-extrabold uppercase text-white">
+                            FITLOG
+                        </span>
+                    </div>
 
-export default Footer;
+                    {/* Copyright Text */}
+                    <p className="text-xs sm:text-sm text-gray-500 font-medium text-center sm:text-right">
+                        © 2026 FitLog — Workout Library. Train hard, log honest.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    );
+}
