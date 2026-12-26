@@ -29,9 +29,7 @@ const ExerciseCard2 = ({
     }
 
     const {
-        planedExercises,
         setPlanedExercises,
-        savedExercises,
         setSavedExercises,
     } = context
 
