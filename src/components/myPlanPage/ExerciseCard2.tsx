@@ -7,6 +7,7 @@ import { Oswald } from "next/font/google";
 import Link from "next/link";
 import { useContext } from "react";
 import { ExerciseContext } from "@/context/ExerciseProvider";
+import { toast } from "react-toastify";
 
 const oswald = Oswald({
     subsets: ["latin"],
@@ -48,11 +49,27 @@ const ExerciseCard2 = ({
             setPlanedExercises(prev =>
                 prev.filter(exercise => exercise.id !== id)
             );
+            toast(`${exercise.name} is removed`)
         }
         if (source === "saved") {
             setSavedExercises(prev =>
                 prev.filter(exercise => exercise.id !== id)
             );
+            toast(`${exercise.name} is removed`)
+        }
+    }
+    const handleMark = () => {
+        if (source === "today") {
+            setPlanedExercises(prev =>
+                prev.filter(exercise => exercise.id !== id)
+            );
+            toast(`${exercise.name} is done`)
+        }
+        if (source === "saved") {
+            setSavedExercises(prev =>
+                prev.filter(exercise => exercise.id !== id)
+            );
+            toast(`${exercise.name} is done`)
         }
     }
 
@@ -122,7 +139,7 @@ const ExerciseCard2 = ({
 
                 <button
                     type="button"
-                    onClick={handleRemove}
+                    onClick={handleMark}
                     className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D8FF00] hover:bg-[#c2e500] text-black text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
                 >
                     <Check className="w-4 h-4 stroke-[2.5]" />

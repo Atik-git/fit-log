@@ -15,6 +15,9 @@ const oswald = Oswald({
 const MyPlanPage = () => {
 
     const context = useContext(ExerciseContext);
+    const [activeTab, setActiveTab] = useState('today');
+    const [sortBy, setSortBy] = useState('Duration');
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
     if(!context){
         throw new Error('Component must wrapped with the context provider');
@@ -22,10 +25,36 @@ const MyPlanPage = () => {
 
     const{planedExercises, savedExercises } = context;
 
+    const sortedPlanedExercise = [...planedExercises].sort((a,b) => {
+        if(sortBy === "Duration"){
+            return b.duration - a.duration;
+        }
+        if(sortBy === "Calories"){
+            return b.caloriesBurned - a.caloriesBurned;
+        }
+        if(sortBy === "Rating"){
+            return b.rating - a.rating;
+        }
+        
+        return 0;
+    })
 
-    const [activeTab, setActiveTab] = useState('today');
-    const [sortBy, setSortBy] = useState('Duration');
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const sortedSavedExercise = [...savedExercises].sort((a,b) => {
+        if(sortBy === "Duration"){
+            return b.duration - a.duration;
+        }
+        if(sortBy === "Calories"){
+            return b.caloriesBurned - a.caloriesBurned;
+        }
+        if(sortBy === "Rating"){
+            return b.rating - a.rating;
+        }
+        
+        return 0;
+    })
+
+
+
     return (
         <div className="min-h-[calc(100svh-72px)] bg-[#08090C] text-white px-3 py-2  md:py-8 md:px-6 container  mx-auto flex flex-col gap-6 select-none">
             {/* Header Section */}
@@ -116,7 +145,7 @@ const MyPlanPage = () => {
 
                     {isDropdownOpen && (
                         <div className="absolute right-0 mt-1.5 w-36 bg-[#0F1117] border border-[#1A1D26] rounded-xl shadow-xl z-10 overflow-hidden">
-                            {['Duration', 'Intensity', 'Recent', 'Alphabetical'].map((option) => (
+                            {['Duration', 'Calories', 'Rating'].map((option) => (
                                 <button
                                     key={option}
                                     type="button"
@@ -139,12 +168,12 @@ const MyPlanPage = () => {
 
                     {activeTab === 'today' && (
                         planedExercises.length !== 0
-                        ? <TodaysPlan exercises={planedExercises}></TodaysPlan>
+                        ? <TodaysPlan exercises={sortedPlanedExercise}></TodaysPlan>
                         : <Fallback/>
                     )   }
                     {activeTab === 'saved' &&  (
                         savedExercises.length !== 0
-                        ? <SavedPlan exercises={savedExercises} ></SavedPlan>
+                        ? <SavedPlan exercises={sortedSavedExercise} ></SavedPlan>
                         : <Fallback/>
                     ) }
            </section>

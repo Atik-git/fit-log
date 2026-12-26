@@ -1,5 +1,11 @@
 
 import { Dumbbell } from 'lucide-react';
+import { Oswald } from "next/font/google";
+
+const oswald = Oswald({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+});
 
 export default function Footer() {
     return (
@@ -9,7 +15,7 @@ export default function Footer() {
                     {/* Brand Logo */}
                     <div className="flex items-center gap-2">
                         <Dumbbell className="w-5 h-5 text-[#D8FF00] fill-[#D8FF00]" />
-                        <span className="text-base font-extrabold uppercase text-white">
+                        <span className={`${oswald.className} text-base font-extrabold uppercase text-white`}>
                             FITLOG
                         </span>
                     </div>

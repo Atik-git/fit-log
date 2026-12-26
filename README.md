@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💪 FitLog – Workout Planner
 
-## Getting Started
+**FitLog** is a modern workout companion designed to help users explore exercises, organize their daily workout routines, and keep track of their fitness activities. It provides a clean, responsive interface for planning workouts and saving exercises for later.
 
-First, run the development server:
+## 🚀 Technologies Used
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Next.js** – React framework for building the application.
+- **React.js** – Component-based UI development.
+- **TypeScript** – Type safety and better code maintainability.
+- **Tailwind CSS** – Responsive and utility-first styling.
+- **React Context API** – Global state management for workout plans.
+- **Lucide React** – Icons and visual elements.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Workout Library:** Browse a collection of exercises with information about equipment, difficulty, duration, and targeted muscle groups.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Exercise Details:** View detailed information about individual exercises, including descriptions, instructions, sets, and repetitions.
 
-## Learn More
+3. **Today's Workout Plan:** Add up to five exercises to your daily workout plan and organize your training routine.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Save for Later:** Save your favorite exercises for future workouts without adding them to today's plan.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. **Workout Dashboard:** View workout statistics, including total exercises, estimated workout duration, and calories burned. Switch between today's plan and saved exercises.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📱 Responsive Design
 
-## Deploy on Vercel
+FitLog is designed to provide a smooth experience across desktop, tablet, and mobile devices.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
